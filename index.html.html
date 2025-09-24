@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Portafolio Valentina</title>
+
+<!-- BOOTSTRAP (usado solo para tabs + carousels) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  :root {
+    --morado-profundo: #6A4C93;
+    --lavanda-suave: #B39DDB;
+    --lila-pastel: #EDE7F6;
+    --gris-perla: #F5F5F5;
+    --negro: #212121;
+    --verde-menta: #50E3C2;
+  }
+
+  * {margin: 0; padding: 0; box-sizing: border-box;}
+  body {font-family: 'Segoe UI', sans-serif; color: var(--negro); background: var(--gris-perla);}
+  h1,h2,h3 {font-weight:600;}
+
+  /* ---------- Portada ---------- */
+  .portada {
+    height: 100vh;
+    background: linear-gradient(135deg, var(--lila-pastel) 0%, var(--lavanda-suave) 50%, var(--morado-profundo) 100%);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .portada h1 {font-size:4rem; position:relative; z-index:2;}
+  .portada h2 {font-size:1.2rem; margin-top:0.5rem; position:relative; z-index:2;}
+  .portada span {margin-top:0.5rem; font-size:1rem; display:block; position:relative; z-index:2;}
+
+  /* Flores animadas (mantenidas de tu base) */
+  .flowers-container {position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:0;}
+  .flower {position:absolute; width:48px; height:48px; opacity:0; transform:scale(0); transition: all 1.6s cubic-bezier(.2,.9,.2,1);}
+  .flower.show {opacity:1; transform:scale(1) translateY(-24px) rotate(10deg);}
+
+  .border-flower {position:absolute; width:46px; height:46px; background:url('https://i.ibb.co/y6Wwgh6/flower.png') no-repeat center/contain; opacity:0.18; z-index:0;}
+  .border-flower.top-left {top:12px; left:12px; animation: floaty 6s ease-in-out infinite;}
+  .border-flower.top-right {top:12px; right:12px; animation: floaty 7s ease-in-out infinite; animation-delay:1s;}
+  .border-flower.bottom-left {bottom:12px; left:12px; animation: floaty 6.5s ease-in-out infinite; animation-delay:0.5s;}
+  .border-flower.bottom-right {bottom:12px; right:12px; animation: floaty 8s ease-in-out infinite; animation-delay:1.2s;}
+  @keyframes floaty {0%{transform:translateY(0);}50%{transform:translateY(-6px);}100%{transform:translateY(0);}}
+
+  /* ---------- Secciones ---------- */
+  section {padding:4rem 2rem; position:relative; text-align:center;}
+  .perfil {background: var(--lila-pastel);}
+  .indice {background: var(--gris-perla);}
+  .proyectos {background: var(--lavanda-suave);}
+  .habilidades {background: var(--morado-profundo); color:white;}
+  .experiencia {background: var(--lila-pastel);}
+  .pdf-section {background: var(--gris-perla);}
+
+  /* Foto / Perfil */
+  .perfil-contenido {display:flex; justify-content:center; align-items:center; gap:2rem; flex-wrap:wrap;}
+  .foto-img { width:180px; height:180px; border-radius:50%; object-fit:cover; border:4px solid var(--lavanda-suave); }
+  .texto {max-width:680px; text-align:left; margin:auto;}
+
+  /* Ondas */
+  .onda {position:relative; height:100px; overflow:hidden;}
+  .onda svg {position:absolute; top:-30px; left:0; width:200%; height:150px; animation:wave 8s linear infinite;}
+  @keyframes wave {0% {transform:translateX(0);} 100% {transform:translateX(-50%);} }
+
+  /* ---------- TABS de proyectos (estilo) ---------- */
+  .project-tabs { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .project-tabs .btn {
+    border-radius: 999px;
+    padding: 8px 16px;
+    border: none;
+    background: rgba(255,255,255,0.85);
+    color: var(--morado-profundo);
+    font-weight:600;
+    transition: all .25s;
+  }
+  .project-tabs .btn.active {
+    background: var(--morado-profundo);
+    color: white;
+    box-shadow: 0 6px 18px rgba(106,76,147,0.18);
+  }
+
+  /* ---------- Carrusel (Bootstrap usa clases, aquí personalizamos) ---------- */
+  .carousel-item img {
+    width:100%;
+    height:420px;
+    object-fit: contain;  /* ajusta imagen completa sin recortar */
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(16,24,40,0.08);
+    background-color: #F5F5F5;
+  }
+
+  /* Caption que se mueve con cada slide, pero no encima de la imagen */
+  .item-caption {
+    text-align:center;
+    margin-top:10px;
+    font-weight:600;
+    color: var(--negro);
+  }
+
+  /* Indicadores (puntitos) personalizados */
+  .carousel-indicators [data-bs-target] {
+    width:12px; height:12px; border-radius:50%;
+    background-color: var(--lavanda-suave);
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+  .carousel-indicators .active {
+    background-color: var(--morado-profundo) !important;
+  }
+
+  /* Controles */
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    filter: invert(1); /* iconos blancos */
+  }
+
+  /* Descripción general (centrada, debajo del carousel) */
+  .section-desc {
+    max-width:880px;
+    margin:1rem auto 0;
+    color: var(--negro);
+    text-align:center;
+    font-size:15px;
+    line-height:1.45;
+  }
+
+  /* Footer */
+  footer {background: var(--morado-profundo); color:white; text-align:center; padding:2rem 1rem; margin-top:2rem;}
+  a { color: inherit; }
+</style>
+</head>
+<body>
+
+<!-- Flores fijas borde -->
+<div class="border-flower top-left"></div>
+<div class="border-flower top-right"></div>
+<div class="border-flower bottom-left"></div>
+<div class="border-flower bottom-right"></div>
+
+<!-- Portada -->
+<section class="portada" id="portada">
+  <h1 id="nombre">Valentina Calderon Parales</h1>
+  <h2>Diseñadora Industrial</h2>
+  <span>2025</span>
+  <div class="flowers-container"></div>
+</section>
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,200 900,0 1200,100 L1200,00 L0,0 Z" fill="#EDE7F6"/>
+  </svg>
+</div>
+
+<!-- Perfil Profesional -->
+<section id="perfil" class="perfil">
+  <div class="container" style="text-align: center; padding: 40px 20px;">
+    
+    <!-- Foto de perfil -->
+    <img src="img/foto1.jpg" alt="Foto de perfil" 
+         style="width: 180px; height: 180px; object-fit: cover; border-radius: 50%; margin-bottom: 20px;">
+
+    <!-- Nombre -->
+    <h2 style="margin-bottom: 15px; color: #333;">Valentina Calderon</h2>
+
+    <!-- Descripción -->
+    <p style="max-width: 800px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #444;">
+      Soy diseñadora industrial apasionada por la innovación y la creatividad en el desarrollo de productos 
+      funcionales y estéticamente atractivos. Cuento con habilidades en bocetación, dibujo técnico, 
+      manejo de Inventor y AutoCAD. Me destaco en la selección de materiales, la resolución de problemas 
+      y la creación de proyectos inclusivos que potencian la experiencia del usuario. 
+    </p>
+    
+  </div>
+</section>
+
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,0 900,200 1200,100 L1200,00 L0,0 Z" fill="#F5F5F5"/>
+  </svg>
+</div>
+
+<!-- Índice -->
+<section class="indice" id="indice">
+  <h2 style="color:var(--negro);">Índice</h2>
+  <ul style="list-style:none; padding:1rem; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <li><a href="#perfil">Perfil</a></li>
+    <li><a href="#proyectos">Proyectos</a></li>
+    <li><a href="#habilidades">Habilidades</a></li>
+    <li><a href="#herramientas">Herramientas</a></li>
+    <li><a href="#experiencia">Experiencia</a></li>
+  </ul>
+</section>
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,200 900,0 1200,100 L1200,00 L0,0 Z" fill="#B39DDB"/>
+  </svg>
+</div>
+
+<!-- ------------------------------------------------------------
+     SECCIÓN PROYECTOS con TABS (clic para ver cada proyecto)
+     ------------------------------------------------------------ -->
+<section class="proyectos" id="proyectos">
+  <h2 style="color:var(--negro);">Proyectos Destacados</h2>
+
+  <!-- TABS / PESTAÑAS -->
+  <div class="project-tabs mb-4" role="tablist" aria-label="Proyectos">
+    <button class="btn active" id="tab-boc" data-bs-toggle="tab" data-bs-target="#pane-boc" type="button" role="tab" aria-controls="pane-boc" aria-selected="true">Bocetación</button>
+    <button class="btn" id="tab-dib" data-bs-toggle="tab" data-bs-target="#pane-dib" type="button" role="tab" aria-controls="pane-dib" aria-selected="false">Dibujo Técnico</button>
+    <button class="btn" id="tab-prot" data-bs-toggle="tab" data-bs-target="#pane-prot" type="button" role="tab" aria-controls="pane-prot" aria-selected="false">Prototipado</button>
+    <button class="btn" id="tab-cad" data-bs-toggle="tab" data-bs-target="#pane-cad" type="button" role="tab" aria-controls="pane-cad" aria-selected="false">AutoCAD &amp; Inventor</button>
+    <button class="btn" id="tab-per" data-bs-toggle="tab" data-bs-target="#pane-per" type="button" role="tab" aria-controls="pane-per" aria-selected="false">Proyecto Personal</button>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- PANE 1: BOCETACIÓN (8 imágenes .jpg) -->
+    <div class="tab-pane fade show active" id="pane-boc" role="tabpanel" aria-labelledby="tab-boc">
+      <div id="carouselBoc" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="img/bocetacion1.jpg" class="d-block w-100" alt="Bocetacion 1">
+            <div class="item-caption">Bocetación 1</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion2.jpg" class="d-block w-100" alt="Bocetacion 2">
+            <div class="item-caption">Bocetación 2</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion3.jpg" class="d-block w-100" alt="Bocetacion 3">
+            <div class="item-caption">Bocetación 3</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion4.jpg" class="d-block w-100" alt="Bocetacion 4">
+            <div class="item-caption">Bocetación 4</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion5.jpg" class="d-block w-100" alt="Bocetacion 5">
+            <div class="item-caption">Bocetación 5</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion6.jpg" class="d-block w-100" alt="Bocetacion 6">
+            <div class="item-caption">Bocetación 6</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion7.jpg" class="d-block w-100" alt="Bocetacion 7">
+            <div class="item-caption">Bocetación 7</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/bocetacion8.jpg" class="d-block w-100" alt="Bocetacion 8">
+            <div class="item-caption">Bocetación 8</div>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselBoc" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselBoc" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="2" aria-label="Slide 3"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="3" aria-label="Slide 4"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="4" aria-label="Slide 5"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="5" aria-label="Slide 6"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="6" aria-label="Slide 7"></button>
+          <button type="button" data-bs-target="#carouselBoc" data-bs-slide-to="7" aria-label="Slide 8"></button>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        En esta sección se presentan los bocetos iniciales de los proyectos, donde se exploran formas,
+        proporciones y alternativas de diseño. Esta etapa refleja la creatividad y el proceso conceptual
+        antes de pasar al modelado digital o físico.
+      </p>
+    </div>
+
+    <!-- PANE 2: DIBUJO TÉCNICO (4 imágenes .jpg) -->
+    <div class="tab-pane fade" id="pane-dib" role="tabpanel" aria-labelledby="tab-dib">
+      <div id="carouselDib" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="img/dibujo1.jpg" class="d-block w-100" alt="Dibujo Técnico 1">
+            <div class="item-caption">Dibujo Técnico 1</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/dibujo2.jpg" class="d-block w-100" alt="Dibujo Técnico 2">
+            <div class="item-caption">Dibujo Técnico 2</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/dibujo3.jpg" class="d-block w-100" alt="Dibujo Técnico 3">
+            <div class="item-caption">Dibujo Técnico 3</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/dibujo4.jpg" class="d-block w-100" alt="Dibujo Técnico 4">
+            <div class="item-caption">Dibujo Técnico 4</div>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselDib" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselDib" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselDib" data-bs-slide-to="0" class="active" aria-current="true"></button>
+          <button type="button" data-bs-target="#carouselDib" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselDib" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#carouselDib" data-bs-slide-to="3"></button>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        Colección de planos y detalles técnicos: vistas en planta, cortes y acotaciones realizadas para comunicar con precisión dimensiones y ensamblajes.
+      </p>
+    </div>
+
+   <!-- PANE 3: PROTOTIPADO (6 imágenes .jpeg) -->
+<div class="tab-pane fade" id="pane-prot" role="tabpanel" aria-labelledby="tab-prot">
+  <div id="carouselProt" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto;">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="img/prototipo1.jpeg" class="d-block w-100" alt="Prototipo 1">
+        <div class="item-caption">Prototipo 1</div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/prototipo2.jpeg" class="d-block w-100" alt="Prototipo 2">
+        <div class="item-caption">Prototipo 2</div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/prototipo3.jpeg" class="d-block w-100" alt="Prototipo 3">
+        <div class="item-caption">Prototipo 3</div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/prototipo4.jpeg" class="d-block w-100" alt="Prototipo 4">
+        <div class="item-caption">Prototipo 4</div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/prototipo5.jpeg" class="d-block w-100" alt="Prototipo 5">
+        <div class="item-caption">Prototipo 5</div>
+      </div>
+      <div class="carousel-item">
+        <img src="img/prototipo6.jpeg" class="d-block w-100" alt="Prototipo 6">
+        <div class="item-caption">Prototipo 6</div>
+      </div>
+    </div>
+
+    <!-- Controles -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselProt" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Anterior</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselProt" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Siguiente</span>
+    </button>
+
+    <!-- Indicadores -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="2"></button>
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="3"></button>
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="4"></button>
+      <button type="button" data-bs-target="#carouselProt" data-bs-slide-to="5"></button>
+    </div>
+  </div>
+
+  <p class="section-desc">
+    Se incluyen diferentes prototipos elaborados para validar dimensiones, materiales y ergonomía.
+    Estos modelos permiten comprobar la viabilidad del diseño y realizar ajustes antes de la producción final.
+  </p>
+</div>
+
+    <!-- PANE 4: AUTOCAD & INVENTOR (separados en dos carousels dentro del mismo pane) -->
+    <div class="tab-pane fade" id="pane-cad" role="tabpanel" aria-labelledby="tab-cad">
+      <!-- AUTOCAD -->
+      <h3 style="color:var(--negro);">AutoCAD</h3>
+      <div id="carouselAutoCAD" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto 2rem;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="img/autocad1.jpeg" class="d-block w-100" alt="AutoCAD 1">
+            <div class="item-caption">AutoCAD 1</div>
+          </div>
+          <div class="carousel-item"><img src="img/autocad2.jpeg" class="d-block w-100" alt="AutoCAD 2"><div class="item-caption">AutoCAD 2</div></div>
+          <div class="carousel-item"><img src="img/autocad3.jpeg" class="d-block w-100" alt="AutoCAD 3"><div class="item-caption">AutoCAD 3</div></div>
+          <div class="carousel-item"><img src="img/autocad4.jpeg" class="d-block w-100" alt="AutoCAD 4"><div class="item-caption">AutoCAD 4</div></div>
+          <div class="carousel-item"><img src="img/autocad5.jpeg" class="d-block w-100" alt="AutoCAD 5"><div class="item-caption">AutoCAD 5</div></div>
+          <div class="carousel-item"><img src="img/autocad6.jpeg" class="d-block w-100" alt="AutoCAD 6"><div class="item-caption">AutoCAD 6</div></div>
+          <div class="carousel-item"><img src="img/autocad7.jpg" class="d-block w-100" alt="AutoCAD 7"><div class="item-caption">AutoCAD 7</div></div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAutoCAD" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselAutoCAD" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="3"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="4"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="5"></button>
+          <button type="button" data-bs-target="#carouselAutoCAD" data-bs-slide-to="6"></button>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        Colección de planos y representaciones técnicas desarrolladas en AutoCAD, destacando precisión y claridad gráfica.
+      </p>
+
+      <!-- INVENTOR -->
+      <h3 style="color:var(--negro); margin-top:2rem;">Inventor</h3>
+      <div id="carouselInventor" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto 1.5rem;">
+        <div class="carousel-inner">
+          <div class="carousel-item active"><img src="img/inventor1.jpg" class="d-block w-100" alt="Inventor 1"><div class="item-caption">Inventor 1</div></div>
+          <div class="carousel-item"><img src="img/inventor2.jpg" class="d-block w-100" alt="Inventor 2"><div class="item-caption">Inventor 2</div></div>
+          <div class="carousel-item"><img src="img/inventor3.jpg" class="d-block w-100" alt="Inventor 3"><div class="item-caption">Inventor 3</div></div>
+          <div class="carousel-item"><img src="img/inventor4.jpg" class="d-block w-100" alt="Inventor 4"><div class="item-caption">Inventor 4</div></div>
+          <div class="carousel-item"><img src="img/inventor5.jpg" class="d-block w-100" alt="Inventor 5"><div class="item-caption">Inventor 5</div></div>
+          <div class="carousel-item"><img src="img/inventor6.png" class="d-block w-100" alt="Inventor 6"><div class="item-caption">Inventor 6</div></div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselInventor" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselInventor" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="2"></button>
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="3"></button>
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="4"></button>
+          <button type="button" data-bs-target="#carouselInventor" data-bs-slide-to="5"></button>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        Modelado 3D en Inventor: ensambles y piezas técnicas que muestran el paso del concepto al producto.
+      </p>
+    </div>
+
+    <!-- PANE 5: PROYECTO PERSONAL (3 imágenes .jpg) -->
+    <div class="tab-pane fade" id="pane-per" role="tabpanel" aria-labelledby="tab-per">
+      <div id="carouselPer" class="carousel carousel-fade" data-bs-ride="false" style="max-width:900px; margin:0 auto;">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="img/proyecto1.jpeg" class="d-block w-100" alt="Proyecto 1">
+            <div class="item-caption">Proyecto 1</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/proyecto2.jpeg" class="d-block w-100" alt="Proyecto 2">
+            <div class="item-caption">Proyecto 2</div>
+          </div>
+          <div class="carousel-item">
+            <img src="img/proyecto3.jpeg" class="d-block w-100" alt="Proyecto 3">
+            <div class="item-caption">Proyecto 3</div>
+          </div>
+        </div>
+
+        <!-- Controles -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselPer" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselPer" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Siguiente</span>
+        </button>
+
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselPer" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#carouselPer" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#carouselPer" data-bs-slide-to="2"></button>
+        </div>
+      </div>
+
+      <p class="section-desc">
+        Espacio dedicado a un proyecto propio que integra habilidades técnicas y conceptuales.
+      </p>
+    </div>
+
+  </div> <!-- .tab-content -->
+</section>
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,0 900,200 1200,100 L1200,00 L0,0 Z" fill="#6A4C93"/>
+  </svg>
+</div>
+
+<!-- Habilidades -->
+<section class="habilidades" id="habilidades" style="padding:4rem 2rem; text-align:center;">
+  <h2 style="color:var(--negro);">Habilidades</h2>
+  <p style="color:var(--negro); font-weight:600;">● Creatividad e innovación – Capacidad para generar ideas originales y soluciones de diseño únicas.</p>
+  <p style="color:var(--negro); font-weight:600;">● Diseño centrado en el usuario – Habilidad para crear productos que respondan a las necesidades y experiencias del usuario final.</p>
+  <p style="color:var(--negro); font-weight:600;">● Prototipado y modelado – Competencia en transformar ideas en prototipos físicos o digitales para pruebas y validación.</p>
+</section>
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,200 900,0 1200,100 L1200,00 L0,0 Z" fill="#EDE7F6"/>
+  </svg>
+</div>
+
+<!-- Herramientas -->
+<section class="herramientas" id="herramientas" style="padding:4rem 2rem; text-align:center;">
+  <h2 style="color:var(--negro);">Herramientas</h2>
+  <p style="color:var(--negro); font-weight:600;">● Diseño y modelado 3D - AutoCAD e Inventor (nivel básico)</p>
+  <p style="color:var(--negro); font-weight:600;">● Diseño vectorial - Inkscape (nivel básico)</p>
+  <p style="color:var(--negro); font-weight:600;">● Ofimática y herramientas digitales - Word, Excel, PowerPoint y Canva (nivel básico)</p>
+  <p style="color:var(--negro); font-weight:600;">● Programación - Edición básica de código</p>
+</section>
+
+<div class="onda">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="none">
+    <path d="M0,100 C300,200 900,0 1200,100 L1200,00 L0,0 Z" fill="#B39DDB"/>
+  </svg>
+</div>
+
+<!-- Experiencia -->
+<section class="experiencia" id="experiencia" style="padding:4rem 2rem; text-align:center;">
+  <h2 style="color:var(--negro);">Experiencia Profesional / Académica</h2>
+  <p>Desarrollé un juego de mesa inclusivo para niños, adaptable también para niños con TEA, que refuerza el aprendizaje escolar y promueve habilidades cognitivas y socioemocionales. Durante el proyecto, diseñé y elaboré prototipos de baja y media fidelidad, seleccioné materiales, planifiqué procesos de fabricación, desarrollé mecánicas de juegos didácticos y accesibles, y documenté el proyecto para su implementación futura.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>📧 12kvalentina26@gmail.com</p>
+  <p>📱 3143755932</p>
+</footer>
+
+<!-- SCRIPTS: Bootstrap (necesario) y JS para inicializar carousels dentro de tabs -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* Flores en portada (mantengo tu original) */
+const nombre = document.getElementById('nombre');
+const container = document.querySelector('.flowers-container');
+if (nombre && container) {
+  nombre.addEventListener('click', () => {
+    for(let i=0;i<6;i++){
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      const variant = i % 3;
+      const color = variant === 0 ? '#B39DDB' : (variant === 1 ? '#EDE7F6' : '#6A4C93');
+      flower.innerHTML = `<svg viewBox="0 0 64 64" fill="${color}"><circle cx="32" cy="32" r="10"/><circle cx="16" cy="32" r="10"/><circle cx="48" cy="32" r="10"/><circle cx="32" cy="16" r="10"/><circle cx="32" cy="48" r="10"/></svg>`;
+      container.appendChild(flower);
+      const x = container.offsetWidth/2 + (Math.random()*300-150);
+      const y = container.offsetHeight/2 + (Math.random()*150-75);
+      flower.style.left = x+'px';
+      flower.style.top = y+'px';
+      setTimeout(()=>flower.classList.add('show'),80 + i*60);
+      setTimeout(()=>flower.remove(),2400 + i*200);
+    }
+  });
+}
+
+/* ---------- Inicialización robusta de carousels dentro de pestañas ----------
+   - Los carousels tienen data-bs-ride="false" para evitar cálculos erróneos estando ocultos.
+   - Al mostrar una pestaña inicializamos (o reactivamos) los carousels dentro de ella.
+   - Pausamos carousels que queden en pestañas ocultas.
+*/
+function ensureCarouselInstance(carEl) {
+  if (!carEl) return;
+  const existing = bootstrap.Carousel.getInstance(carEl);
+  if (!existing) {
+    return new bootstrap.Carousel(carEl, { interval: 5000, ride: 'carousel', touch: true });
+  }
+  return existing;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Inicializa el carousel de la pestaña visible al cargar
+  const visiblePaneCarousel = document.querySelector('.tab-pane.show .carousel');
+  if (visiblePaneCarousel) {
+    ensureCarouselInstance(visiblePaneCarousel);
+  }
+
+  // Pausar cualquier carousel que no esté en la pestaña visible (si tiene instancia)
+  document.querySelectorAll('.carousel').forEach(c => {
+    const pane = c.closest('.tab-pane');
+    if (!pane || !pane.classList.contains('show')) {
+      const inst = bootstrap.Carousel.getInstance(c);
+      if (inst) inst.pause();
+    }
+  });
+
+  // Al cambiar pestaña, inicializamos/activamos los carousels del pane mostrado y pausamos los demás
+  document.querySelectorAll('[data-bs-toggle="tab"]').forEach(tab => {
+    tab.addEventListener('shown.bs.tab', (e) => {
+      const targetSelector = e.target.getAttribute('data-bs-target');
+      if (!targetSelector) return;
+      const targetPane = document.querySelector(targetSelector);
+
+      // Pausar todos los carousels en panes ocultos
+      document.querySelectorAll('.carousel').forEach(c => {
+        const parentPane = c.closest('.tab-pane');
+        if (!parentPane) return;
+        if (parentPane === targetPane) {
+          ensureCarouselInstance(c).cycle();
+        } else {
+          const inst = bootstrap.Carousel.getInstance(c);
+          if (inst) inst.pause();
+        }
+      });
+
+      // opcional: hacer scroll al top del pane para evitar confusiones visuales
+      // targetPane.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+});
+</script>
+
+</body>
+</html>
+
